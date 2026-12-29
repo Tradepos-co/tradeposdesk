@@ -14,8 +14,8 @@ text, n1 = re.subn(
     text,
 )
 text, n2 = re.subn(
-    r'pub const RS_PUB_KEY:\s*&\'static str\s*=\s*"[^"]*";',
-    f'pub const RS_PUB_KEY: &\'static str = "{key}";',
+    r'pub const RS_PUB_KEY:\s*&(?:\'static\s+)?str\s*=\s*"[^"]*";',
+    f'pub const RS_PUB_KEY: &str = "{key}";',
     text,
 )
 assert n1 == 1 and n2 == 1, f"Patch failed: RENDEZVOUS_SERVERS={n1}, RS_PUB_KEY={n2}"
